@@ -1,28 +1,34 @@
-import React from "react";
-
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
+import Navbar from "./Navbar";
+import UserCard from "./UserCard";
 
 //create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
-	);
+	const users = [
+		{ name: "Ana", age: 28, work: "Ingeniera" },
+		{ name: "Luis", age: 34, work: "Diseñador" },
+		{ name: "Marta", age: 22, work: "Desarrolladora" },
+		{ name: "Carlos", age: 40, work: "Profesor" },
+	];
+
+
+	return (
+		<>
+			<Navbar />
+
+
+
+			<div className='row'>
+				{users.map((user, index) => {
+					return (
+						<div key={index} className="col-4">
+							<UserCard name={user.name} age={user.age} work={user.work} />
+						</div>)
+				})}
+			</div>
+			
+		</>
+	)
 };
 
 export default Home;

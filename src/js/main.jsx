@@ -1,18 +1,47 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import React from "react";
+import ReactDOM from "react-dom/client";
 
 //Bootstrap
 import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap"
+import "bootstrap";
 
 // index.css'
-import '../styles/index.css'
+import "../styles/index.css";
 
 // components
-import Home from './components/Home';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
-)
+import { createRoot } from "react-dom/client";
+import UserCard from "./components/UserCard";
+
+const root = createRoot(document.getElementById("root"));
+let n = 1;
+const usuarios = [{ nombre: `Estudiante ${n}`, edad: n, profesion: "n/a" }];
+
+let number = 0;
+setInterval(() => {
+  number++;
+}, 1000);
+
+setInterval(() => {
+  n++;
+  usuarios.push({
+    nombre: `Estudiante ${n}`,
+    edad: n,
+    profesion: "n/a",
+  });
+
+  root.render(
+    <>
+      {usuarios.map((user, idx) => (
+        <UserCard
+          key={idx}
+          nombre={user.nombre}
+          edad={user.edad}
+          profesion={user.profesion}
+        />
+      ))}
+    </>
+  );
+}, 3000);
+
+

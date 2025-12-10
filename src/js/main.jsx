@@ -9,8 +9,8 @@ import "bootstrap"
 import '../styles/index.css'
 
 // components
-import SecondCounter from './components/SecondCounter';
+import Shop from './components/Shop';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-    <SecondCounter/>
+    <Shop />
 )

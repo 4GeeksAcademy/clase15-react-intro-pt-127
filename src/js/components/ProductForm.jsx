@@ -17,7 +17,6 @@ export default function ProductForm({ addNewProduct, editProduct,
 
     function handleEditProduct(event) {
         event.preventDefault()
-        console.log("ENTRAMOSSSS")
         editedProduct({ id: editProduct.id, name, price, description })
         setName("")
         setPrice(0)

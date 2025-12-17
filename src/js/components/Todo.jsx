@@ -1,44 +1,71 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import todoServices from "../services/todoServices";
 
-const initialTodos = [
-    { id: 1, label: "Learn React" },
-    { id: 2, label: "Build a Todo app" },
-    { id: 3, label: "Master hooks" }
-];
+
 
 export default function Todo() {
-    const [todoList, setTodoList] = useState([...initialTodos]);
+    const [todoList, setTodoList] = useState([]);
     const [newTodo, setNewTodo] = useState("");
     const [editTodo, setEditTodo] = useState(null);
 
 
     // CREATE TODO
-    function handleAddTodo(e) {
+    async function handleAddTodo(e) {
         e.preventDefault()
-        setTodoList(prev => [...prev, { id: prev.length + 1, label: newTodo }])
+
+        const newTodoFormatted = { label: newTodo, is_done: false }
+        const data = await todoServices.createTodo(newTodoFormatted)
+        setTodoList(prev => [...prev, data])
+        setNewTodo("")
 
     }
 
     // EDIT TODO
-    function handleEditTodo(e) {
+    async function handleEditTodo(e, id) {
         e.preventDefault()
 
-        setTodoList(prev => prev.map(member => member.id === editTodo.id ? editTodo : member))
+        const newTodoFormatted = { label: editTodo.label, is_done: false }
+        const data = await todoServices.updateTodo(id, newTodoFormatted)
+
+        setTodoList(prev => prev.map(member => member.id === data.id ? data : member))
         setEditTodo(null)
     }
 
     //DELETE TODO
-    function handleDelete(id) {
+    async function handleDelete(id) {
+        const data = await todoServices.deleteTodo(id)
+        console.log("RESPUESTA DELETE", data)
         setTodoList(prev => prev.filter(member => member.id !== id))
 
     }
 
+    async function handleAllTodosDelete() {
+        const todoListPromises = todoList.map((todo) => {
+            return todoServices.deleteTodo(todo.id)
+        })
+
+        console.log(todoListPromises)
+        await Promise.all([...todoListPromises])
+        setTodoList([])
+
+    }
 
 
+    useEffect(() => {
+        async function fetchTodos() {
+            const data = await todoServices.getUserWithTodos()
+            setTodoList(data.todos)
+        }
+
+        fetchTodos()
+    }, [])
 
     return (
         <div className="card p-3 mb-4 mt-4 mx-auto" style={{ "width": "40rem" }}>
-            <h4 className="mb-3">Todo List</h4>
+            <section className="d-flex justify-content-between m-2">
+                <h4 className="mb-3">Todo List</h4>
+                <button className="btn btn-danger" onClick={handleAllTodosDelete}> Eliminamos todas las tareas</button>
+            </section>
 
             {/* TODO INPUT */}
             <form className="mb-2 d-flex" onSubmit={(e) => handleAddTodo(e)}>
@@ -71,7 +98,7 @@ export default function Todo() {
                                 />
                                 <button
                                     className="btn btn-primary btn-sm me-2"
-                                    onClick={(event) => handleEditTodo(event)}
+                                    onClick={(event) => handleEditTodo(event, todo.id)}
                                 >
                                     Save
                                 </button>

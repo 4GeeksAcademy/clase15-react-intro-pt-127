@@ -2,11 +2,10 @@
 
 async function getUserWithTodos() {
 
-    const response = await fetch(`https://playground.4geeks.com/todo/users/Alvaro`, { method: 'GET' })
+    const response = await fetch(`https://playground.4geeks.com/todo/users/Alvaro`)
 
     if (!response.ok) {
         const data = createUser()
-        console.log(data)
         return data
     }
 
@@ -43,7 +42,7 @@ async function createTodo(todo) {
 
 async function updateTodo(id, todo) {
     const response = await fetch(`https://playground.4geeks.com/todo/todos/${id}`, {
-        method: "POST",
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(todo)
     })
@@ -53,11 +52,21 @@ async function updateTodo(id, todo) {
     return data;
 }
 
+
+async function deleteTodo(id) {
+    const response = await fetch(`https://playground.4geeks.com/todo/todos/${id}`, {
+        method: "DELETE",
+    })
+
+    return response
+}
+
 const todoServices = {
     createUser,
     createTodo,
     updateTodo,
-    getUserWithTodos
+    getUserWithTodos,
+    deleteTodo
 }
 
 export default todoServices;

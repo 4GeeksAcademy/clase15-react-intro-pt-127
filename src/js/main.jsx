@@ -7,10 +7,10 @@ import "bootstrap"
 
 // index.css'
 import '../styles/index.css'
-import Home from './components/Home';
+import Todo from './components/Todo';
 
 // components
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-    <Home />
+    <Todo />
 )
